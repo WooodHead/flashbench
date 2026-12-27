@@ -1,0 +1,26 @@
+name = "flashbench"
+main = "worker.mjs"
+compatibility_date = "2025-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/share/*", "/zh/share/*"]
+
+[env.prod]
+name = "flashbench"
+routes = [
+  { pattern = "flashbench.windseed.app/*", zone_name = "windseed.app" }
+]
+
+[env.prod.vars]
+WINDSEED_ACCOUNT_ORIGIN = "https://windseed.app"
+
+[[env.prod.d1_databases]]
+binding = "DB"
+database_name = "flashbench-db"
+database_id = "bf17325d-d0e1-4862-bf8b-0a91cb0c21e4"
+
+[[env.prod.services]]
+binding = "WINDSEED_AUTH"
+service = "windseed-app"
